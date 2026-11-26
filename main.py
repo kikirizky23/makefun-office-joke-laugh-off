@@ -21,6 +21,10 @@ OUTPUT_PATH = "/output/entry.txt"
 
 def write_entry() -> str:
     """Write the joke to the output file and return what was written."""
+    if not 1 <= len(JOKE) <= 200:
+        raise SystemExit("joke must be 1 to 200 characters")
+    if "\n" in JOKE or "\r" in JOKE:
+        raise SystemExit("joke must be a single line")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as handle:
         handle.write(JOKE)
